@@ -1,52 +1,61 @@
 /* @font-face {
   font-family: 'Buttermilk';
-   src: url('buttermilk.ttf');
+    src: url('buttermilk.ttf');
 } */
 
-*{
-    padding: 0px;
-    margin: 0px;
+/* Reset and box-sizing are good, keep them */
+* {
+    padding: 0;
+    margin: 0;
     box-sizing: border-box;
 }
 
-html , body{
+/* Use responsive units for background and font-family */
+html, body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     /* font-family: "Buttermilk"; */
     height: 100%;
     width: 100%;
-    background: linear-gradient(135deg , skyblue , pink);
+    background: linear-gradient(135deg, skyblue, pink);
+    font-size: 16px; /* Define a base font size for rem units */
 }
 
 
-.container{
+.container {
     color: white;
     font-size: 1.2rem;
     font-weight: bold;
-    margin: 150px 400px 100px;
-    width: 400px;
-    height: 700px;
+    
+    /* Change fixed margin to a flexible one */
+    /* On small screens, this will center the container */
+    /* On larger screens, the max-width and auto margins will center it */
+    margin: 5rem auto; 
+    
+    /* Change fixed width to a max-width and fluid width */
+    max-width: 500px;
+    width: 90%; 
+    height: auto;
 }
 
-fieldset{
-    
+fieldset {
     border: 2px solid white;
     border-radius: 20px 35%;
 }
-form{
+
+form {
     padding: 25px 25px 65px 20px;
     margin: 10px 20px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1.5rem; /* Using rem for consistent spacing */
 }
 
 ::placeholder {
-  color: white;
-  padding: 5px;
+    color: white;
+    padding: 5px;
 }
 
-
-.transparent{
+.transparent {
     cursor: pointer;
     flex: 1;
     background: transparent;
@@ -55,30 +64,36 @@ form{
     border: 1px solid white;
     border-radius: 20px;
     outline: none;
-    padding: 5px;
+    padding: 0.5rem; /* Using rem for consistent padding */
     transition: transform 1s ease;
-    
 }
 
-.transparent:hover{
-    /* background: linear-gradient(45deg , skyblue , pink); */
+.transparent:hover {
     transform: scale(1.05);
-    
 }
-button{
+
+button {
     cursor: pointer;
     font-weight: bold;
-    margin: 15px 70px 0px;
-    width: 200px;
-    min-height: 35px;
-     transition: transform 1s ease;
-
-}
-
-button:hover{
-    background: linear-gradient(45deg , skyblue , pink);
-    transform: scale(1.05);
     
+    /* Change fixed margin to a flexible one that centers the button */
+    margin: 1rem auto 0;
+    
+    /* Change fixed width to a flexible width with a max-width */
+    width: 80%;
+    max-width: 250px;
+    min-height: 35px;
+    transition: transform 1s ease;
 }
 
-
+button:hover {
+    background: linear-gradient(45deg, skyblue, pink);
+    transform: scale(1.05);
+}
+/* 
+/* Add a media query to handle very small screens if needed */
+@media (max-width: 480px) {
+    .container {
+        margin: 2rem auto; /* Reduce top/bottom margin on small screens */
+    }
+} */
